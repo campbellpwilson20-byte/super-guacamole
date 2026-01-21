@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Friday Night Funkin'</title>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  />
+  <meta
+    name="description"
+    content="Play Friday Night Funkin' in a clean fullscreen layout."
+  />
+
+  <!-- Allow embedding in Canvas -->
+  <meta http-equiv="X-Frame-Options" content="ALLOWALL" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="frame-ancestors *"
+  />
+
+  <link
+    rel="shortcut icon"
+    href="https://github.githubassets.com/favicons/favicon.png"
+  />
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #111;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 12px 20px;
+      background: #000;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #444;
+      text-align: center;
+    }
+
+    .game-container {
+      width: 100%;
+      height: calc(100% - 50px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+    }
+
+    iframe {
+      width: 90vw;
+      height: 90vh;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    Friday Night Funkin' — Press <strong>F</strong> for Fullscreen
+  </div>
+
+  <div class="game-container">
+    <iframe
+      id="gameframe"
+      src="https://static.playunblocked.com/2021/04/friday-night-funkin/"
+      allowfullscreen
+      sandbox="allow-scripts allow-same-origin"
+    ></iframe>
+  </div>
+
+  <!-- Fullscreen Toggle -->
+  <script>
+    function toggleFullscreen() {
+      const elem = document.documentElement;
+
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) elem.requestFullscreen();
+        else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+        else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() === "f") {
+        toggleFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
